@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Assessment Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="exam-title">Online Assessment Test</h1>
+                <span class="exam-subtitle">Mobile friendly assessment</span>
+            </div>
+            <div class="header-center">
+                <span id="question-progress" class="question-progress">
+                    <!-- Filled only in exam mode -->
+                </span>
+            </div>
+            <div class="header-right">
+                <div class="timer-wrapper">
+                    <span class="timer-label">Time Left</span>
+                    <span id="exam-timer" class="timer-value">60:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="app-main">
+            <!-- STEP 1: Login form -->
+            <div class="card" id="login-card">
+                <h2 class="login-title">Candidate Details</h2>
+                <p class="login-subtitle">Please fill all fields to start the test.</p>
+
+                <form id="login-form" class="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="candidate-name">Full Name</label>
+                        <input type="text" id="candidate-name" name="candidateName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidate-mobile">Mobile Number</label>
+                        <input type="tel"
+                               id="candidate-mobile"
+                               name="candidateMobile"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required
+                               placeholder="10 digit mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidate-email">Email</label>
+                        <input type="email"
+                               id="candidate-email"
+                               name="candidateEmail"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidate-aadhaar">Aadhaar Number</label>
+                        <input type="text"
+                               id="candidate-aadhaar"
+                               name="candidateAadhaar"
+                               pattern="[0-9]{12}"
+                               maxlength="12"
+                               required
+                               placeholder="12 digit Aadhaar number">
+                    </div>
+
+                    <div id="login-error" class="validation-message"></div>
+
+                    <button type="submit" class="btn btn-primary login-btn">
+                        Start Exam
+                    </button>
+                </form>
+            </div>
+
+            <!-- STEP 2: Exam card (initially hidden) -->
+            <div class="card" id="question-card">
+                <div class="question-meta">
+                    <span id="question-number-label" class="question-number-label">Q1</span>
+                    <span id="question-type-label" class="question-type-label">Multiple Choice</span>
+                </div>
+
+                <div id="question-text" class="question-text"></div>
+
+                <form id="answer-form" class="answer-form"></form>
+
+                <div id="validation-message" class="validation-message" aria-live="polite"></div>
+            </div>
+
+            <!-- Thank you screen -->
+            <div class="thankyou-screen" id="thankyou-screen">
+                <h2>Thank you!</h2>
+                <p>Your assessment has been submitted.</p>
+                <p>You can now close this window.</p>
+            </div>
+        </main>
+
+        <!-- Footer Navigation (exam only) -->
+        <footer class="app-footer">
+            <div class="footer-left">
+                <span id="answered-count" class="answered-count">
+                    Answered: 0 / 40
+                </span>
+            </div>
+            <div class="footer-right">
+                <button id="prev-btn" class="btn btn-secondary" type="button">
+                    Previous
+                </button>
+                <button id="next-btn" class="btn btn-primary" type="button">
+                    Next
+                </button>
+                <button id="submit-btn" class="btn btn-primary btn-submit" type="button">
+                    Submit
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Submission Popup -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div class="popup-modal">
+            <div class="popup-header">
+                <h2 class="popup-title">Exam Submitted</h2>
+            </div>
+            <div class="popup-body">
+                <p>Your exam has been submitted successfully.</p>
+                <p id="popup-summary"></p>
+            </div>
+            <div class="popup-footer">
+                <button id="popup-ok-btn" class="btn btn-primary" type="button">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
